@@ -1,34 +1,48 @@
-// src/components/WinnerModal.jsx
-import React from "react";
+// src/Components/WinnerModal.jsx
+import React, { useEffect } from "react";
+import Mark from "./Mark";
 
-export default function WinnerModal({ winner, onPlayAgain, onMenu }) {
+export default function WinnerModal({ winner, title, subtitle, onPlayAgain, onMenu, onClose }) {
+  // Close with Escape
+  useEffect(() => {
+    if (!winner) return undefined;
+    const onKey = (e) => {
+      if (e.key === "Escape") onClose();
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [winner, onClose]);
+
   if (!winner) return null;
 
   const isDraw = winner === "draw";
-  const icon = isDraw ? "../Assets/draw.png" : "../Assets/winner_trophy.jpg";
-  return (
-    <div className="winner-modal" role="dialog" aria-modal="true">
-      <div className="modal-overlay" onClick={onPlayAgain} />
-      <div className="modal-card">
-        <div className="modal-art">
-          <img src={icon} alt={isDraw ? "Draw" : "Winner"} className="modal-main-img" />
-        </div>
-        {!isDraw && (
-          <div className="modal-winner-icon">
-            <img src={ winner === "x" ? "../Assets/X.png" : "../Assets/O.png" } alt="winner" />
-          </div>
-        )}
 
-        <h3 className="modal-title">
-          {isDraw ? "It's a Draw" : (winner === "x" ? "Player X Wins" : "Player O Wins")}
-        </h3>
+  return (
+    <div className="modal" role="dialog" aria-modal="true" aria-labelledby="result-title">
+      <div className="modal-overlay" onClick={onClose} />
+      <div className="modal-card">
+        <div className={`modal-badge ${isDraw ? "draw" : `win-${winner}`}`}>
+          {isDraw ? (
+            <span className="draw-pair">
+              <Mark symbol="x" className="mini" />
+              <Mark symbol="o" className="mini" />
+            </span>
+          ) : (
+            <Mark symbol={winner} className="big" />
+          )}
+        </div>
+
+        <h3 id="result-title" className="modal-title">{title}</h3>
+        <p className="modal-sub">{subtitle}</p>
 
         <div className="modal-actions">
-          <button className="play-again" onClick={onPlayAgain}>Play Again</button>
-          <button className="to-menu" onClick={onMenu}>Main Menu</button>
+          <button className="btn btn-primary" onClick={onPlayAgain} autoFocus>
+            Play again
+          </button>
+          <button className="btn btn-ghost" onClick={onMenu}>
+            Main menu
+          </button>
         </div>
-
-        <img src="../Assets/confetti.png" alt="" className="modal-confetti" aria-hidden />
       </div>
     </div>
   );

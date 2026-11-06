@@ -1,29 +1,30 @@
-// src/components/Scoreboard.jsx
+// src/Components/Scoreboard.jsx
 import React from "react";
+import Mark from "./Mark";
 
-export default function Scoreboard({ scores, winner }) {
+export default function Scoreboard({ scores, turn, gameOver, labels }) {
+  const card = (symbol) => (
+    <div
+      className={`score-card score-${symbol} ${!gameOver && turn === symbol ? "is-turn" : ""}`}
+    >
+      <Mark symbol={symbol} className="mini" />
+      <div className="score-meta">
+        <span className="score-label">{labels[symbol]}</span>
+        <span className="score-value">{scores[symbol]}</span>
+      </div>
+    </div>
+  );
+
   return (
-    <div className="scoreboard">
-      <div className={`score card ${winner === "x" ? "active" : ""}`}>
-        <img src="../Assets/X.png" alt="X" />
-        <div className="score-label">
-          <div className="label">X</div>
-          <div className="value glow-text">{scores.x}</div>
+    <div className="scoreboard" aria-label="Scoreboard">
+      {card("x")}
+      <div className="score-card score-draw">
+        <div className="score-meta center">
+          <span className="score-label">Draws</span>
+          <span className="score-value">{scores.draw}</span>
         </div>
       </div>
-
-      <div className="turn card turn-card">
-        <div className="turn-text">Turn</div>
-        {/* Icon is shown in Indicator component; Scoreboard only displays scores */}
-      </div>
-
-      <div className={`score card ${winner === "o" ? "active" : ""}`}>
-        <img src="../Assets/O.png" alt="O" />
-        <div className="score-label">
-          <div className="label">O</div>
-          <div className="value glow-text">{scores.o}</div>
-        </div>
-      </div>
+      {card("o")}
     </div>
   );
 }

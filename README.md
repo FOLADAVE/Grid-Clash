@@ -10,7 +10,7 @@ Grid Clash is a modern, interactive Tic-Tac-Toe game built with React.js, featur
 
 🧑‍🤝‍🧑 Player vs Player mode
 
-🤖 Player vs CPU mode with smart block/win logic
+🤖 Player vs CPU mode with three levels, including an unbeatable minimax "Hard" mode
 
 🎚️ Adjustable CPU difficulty
 
@@ -24,7 +24,7 @@ Grid Clash is a modern, interactive Tic-Tac-Toe game built with React.js, featur
 
 📱 Fully responsive design (desktop & mobile)
 
-🎨 Fun, playful UI with glowing accents and animations
+🎨 Redesigned UI: SVG marks drawn on placement, winning-line highlight, sound toggle, and keyboard-accessible board
 
 🛠️ Tech Stack
 

@@ -1,8 +1,10 @@
 import { render, screen } from '@testing-library/react';
 import App from './App';
 
-test('renders learn react link', () => {
+test('shows the game mode menu on first load', () => {
   render(<App />);
-  const linkElement = screen.getByText(/learn react/i);
-  expect(linkElement).toBeInTheDocument();
+  expect(screen.getByRole('heading', { name: /grid clash/i })).toBeInTheDocument();
+  expect(screen.getByText(/choose your game/i)).toBeInTheDocument();
+  expect(screen.getByRole('button', { name: /player vs player/i })).toBeInTheDocument();
+  expect(screen.getByRole('button', { name: /player vs computer/i })).toBeInTheDocument();
 });

@@ -1,42 +1,42 @@
-// src/components/ModeSelector.jsx
+// src/Components/ModeSelector.jsx
 import React from "react";
+import Mark from "./Mark";
 
-export default function ModeSelector({ onChooseMode, cpuMode, setCpuMode, cpuDifficulty }) {
-  // cpuMode: "" | "cpu" (if selected)
+function CpuIcon() {
   return (
-    <section className="mode-select centered-card">
-      <div className="mode-intro">
-        <h2 className="mode-title">Choose Game Mode</h2>
-        <p className="subtitle">Challenge your mind. Beat your friend or the AI!</p>
-      </div>
+    <svg viewBox="0 0 64 64" className="cpu-icon" aria-hidden="true" focusable="false">
+      <rect x="12" y="18" width="40" height="32" rx="9" />
+      <line x1="32" y1="18" x2="32" y2="9" />
+      <circle cx="32" cy="7" r="2.5" className="cpu-dot" />
+      <circle cx="24" cy="33" r="3.5" className="cpu-dot" />
+      <circle cx="40" cy="33" r="3.5" className="cpu-dot" />
+      <line x1="25" y1="43" x2="39" y2="43" />
+    </svg>
+  );
+}
+
+export default function ModeSelector({ onChooseMode }) {
+  return (
+    <section className="screen" aria-labelledby="mode-title">
+      <h2 id="mode-title" className="screen-title">Choose your game</h2>
+      <p className="screen-sub">Challenge a friend, or take on the computer.</p>
 
       <div className="mode-cards">
-        <button
-          className="mode-card"
-          onClick={() => onChooseMode("pvp")}
-          aria-label="Player vs Player"
-        >
-          <div className="mode-card-media">
-            <img src="../Assets/players.png" alt="players" />
-          </div>
-          <div className="mode-card-body">
-            <h3>Player vs Player</h3>
-            <p className="muted">Play locally with a friend</p>
-          </div>
+        <button className="mode-card" onClick={() => onChooseMode("pvp")}>
+          <span className="mode-art">
+            <Mark symbol="x" className="mini" />
+            <Mark symbol="o" className="mini" />
+          </span>
+          <span className="mode-name">Player vs Player</span>
+          <span className="mode-desc">Pass and play on the same screen</span>
         </button>
 
-        <button
-          className="mode-card"
-          onClick={() => onChooseMode("cpu")}
-          aria-label="Play vs Computer"
-        >
-          <div className="mode-card-media">
-            <img src="../Assets/robot.png" alt="computer" />
-          </div>
-          <div className="mode-card-body">
-            <h3>Play vs Computer</h3>
-            <p className="muted">Try a quick match against the CPU</p>
-          </div>
+        <button className="mode-card" onClick={() => onChooseMode("cpu")}>
+          <span className="mode-art">
+            <CpuIcon />
+          </span>
+          <span className="mode-name">Player vs Computer</span>
+          <span className="mode-desc">Easy, medium, or unbeatable</span>
         </button>
       </div>
     </section>
