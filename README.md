@@ -77,7 +77,7 @@ Game state, turns, scores, and modes are handled efficiently using React hooks.
 Folarin Obajenihi
 Frontend Developer (React.js)
 
-LinkedIn: [https://linkedin.com/in/your-profile](https://www.linkedin.com/in/folarin-obajenihi-b49a93384?utm_source=share&utm_campaign=share_via&utm_content=profile&utm_medium=android_app)
+LinkedIn: [https://linkedin.com/in/your-profile]([https://www.linkedin.com/in/folarin-obajenihi-b49a93384?utm_source=share&utm_campaign=share_via&utm_content=profile&utm_medium=android_app](https://www.linkedin.com/in/folarin-obajenihi-b49a93384))
 
 GitHub: https://github.com/FOLADAVE
 
