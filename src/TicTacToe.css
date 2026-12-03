@@ -293,6 +293,50 @@ button:focus-visible {
   color: var(--text);
 }
 
+/* ---------- android download ---------- */
+.download-link {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-top: 20px;
+  padding: 14px 18px;
+  border-radius: var(--radius);
+  border: 1px solid var(--accent);
+  background: rgba(52, 211, 153, 0.1);
+  color: var(--accent);
+  text-decoration: none;
+  text-align: left;
+  transition: background 0.2s, transform 0.2s, box-shadow 0.2s;
+}
+
+.download-link:hover {
+  background: rgba(52, 211, 153, 0.18);
+  transform: translateY(-2px);
+  box-shadow: 0 12px 30px rgba(52, 211, 153, 0.18);
+}
+
+.download-link .icon {
+  width: 24px;
+  height: 24px;
+  flex-shrink: 0;
+}
+
+.download-text {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.download-name {
+  font-size: 1rem;
+  font-weight: 700;
+}
+
+.download-desc {
+  color: var(--muted);
+  font-size: 0.85rem;
+}
+
 /* ---------- game ---------- */
 .game {
   display: flex;

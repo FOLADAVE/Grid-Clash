@@ -1,6 +1,7 @@
 // src/Components/ModeSelector.jsx
 import React from "react";
 import Mark from "./Mark";
+import { ANDROID_APP_URL } from "../config";
 
 function CpuIcon() {
   return (
@@ -11,6 +12,16 @@ function CpuIcon() {
       <circle cx="24" cy="33" r="3.5" className="cpu-dot" />
       <circle cx="40" cy="33" r="3.5" className="cpu-dot" />
       <line x1="25" y1="43" x2="39" y2="43" />
+    </svg>
+  );
+}
+
+function AndroidIcon() {
+  return (
+    <svg viewBox="0 0 24 24" className="icon" aria-hidden="true" focusable="false">
+      <path d="M8 8a4 4 0 0 1 8 0v7H8z" />
+      <path d="M6 9v5M18 9v5M9 19v-2M15 19v-2" />
+      <path d="M9 7 7.5 5M15 7l1.5-2" />
     </svg>
   );
 }
@@ -39,6 +50,20 @@ export default function ModeSelector({ onChooseMode }) {
           <span className="mode-desc">Easy, medium, or unbeatable</span>
         </button>
       </div>
+
+      <a
+        className="download-link"
+        href={ANDROID_APP_URL}
+        target="_blank"
+        rel="noopener noreferrer"
+        download
+      >
+        <AndroidIcon />
+        <span className="download-text">
+          <span className="download-name">Download for Android</span>
+          <span className="download-desc">Install the app on your phone (.apk)</span>
+        </span>
+      </a>
     </section>
   );
 }

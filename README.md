@@ -6,6 +6,10 @@ Grid Clash is a modern, interactive Tic-Tac-Toe game built with React.js, featur
 
 📦 GitHub Repo: https://github.com/FOLADAVE/grid-clash
 
+📱 Mobile app (React Native / Expo): see [`mobile/README.md`](mobile/README.md) for how to run it on Android and build an installable APK with EAS.
+
+The website's **Download for Android** button takes its URL from `src/config.js`. Update that value after each EAS build (artifact links expire), or point it at a permanent GitHub Release asset.
+
 ✨ Features
 
 🧑‍🤝‍🧑 Player vs Player mode
